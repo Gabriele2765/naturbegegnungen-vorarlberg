@@ -40,7 +40,6 @@
       <ul>
         <li><a href="#ueber-mich">Über mich</a></li>
         <li><a href="#angebote">Angebote</a></li>
-        <li><a href="#preise">Preise</a></li>
         <li><a href="#termine">Termine</a></li>
         <li><a href="#gutscheine">Gutscheine</a></li>
         <li><a href="#kontakt">Kontakt</a></li>
@@ -55,17 +54,14 @@
     <img class="held-foto" src="bilder/titelbild-1920.jpg" srcset="bilder/titelbild-1080.jpg 1080w, bilder/titelbild-1920.jpg 1920w" sizes="100vw" alt="" width="1920" height="1080" fetchpriority="high">
     <div class="held-schleier" aria-hidden="true"></div>
     <div class="huelle held-inhalt">
-      <p class="vorzeile">Ab März 2027 · Bludenz und Umgebung</p>
       <h1 id="start-titel">Naturbegegnungen <em>mit Gabriele</em></h1>
-      <p class="unterzeile">Kräuterwanderungen und achtsames Wandern in Vorarlberg</p>
-      <p class="spruch">„In der Natur wird der Lärm der Welt still, und wir hören wieder unseren eigenen Herzschlag.“</p>
-      <div class="knopfreihe">
-        <a class="knopf knopf-hell" href="#gutscheine">Gutschein schenken</a>
-        <a class="knopf knopf-glas" href="#preise">Preise ansehen</a>
-      </div>
     </div>
     <svg class="welle" viewBox="0 0 1440 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C180 30, 360 30, 540 55 C720 80, 900 95, 1080 70 C1260 45, 1350 40, 1440 50 L1440 100 L0 100 Z" fill="currentColor"/></svg>
   </section>
+
+  <div class="unter-bild huelle">
+    <p>Kräuterwanderungen und achtsames Wandern in Vorarlberg</p>
+  </div>
 
   <section class="abschnitt huelle" id="ueber-mich" aria-labelledby="willkommen-titel">
     <div class="willkommen">
@@ -86,6 +82,10 @@
     </div>
   </section>
 
+  <div class="atempause huelle">
+    <p>„Die Natur bietet alles, wenn wir nur die Augen offenhalten.“</p>
+  </div>
+
   <section class="abschnitt flaeche" id="angebote" aria-labelledby="angebote-titel">
     <div class="huelle">
       <div class="titel">
@@ -93,25 +93,6 @@
         <h2 id="angebote-titel">Komm mit auf den Weg</h2>
         <img class="mini-zeichen" src="logo/logo-zeichen.svg" alt="">
       </div>
-
-      <div class="preise" id="preise" aria-label="Preise">
-        <div class="preis">
-          <p class="preis-name">Kurze Wanderungen</p>
-          <p class="preis-betrag">35 € <small>pro Person</small></p>
-          <p class="preis-info">Kräuterwanderung, achtsames Wandern und Frauenwandern · etwa 2½&nbsp;bis&nbsp;3&nbsp;Stunden</p>
-        </div>
-        <div class="preis">
-          <p class="preis-name">Bergtouren</p>
-          <p class="preis-betrag">75 € <small>pro Person</small></p>
-          <p class="preis-info">ca. 5 bis 6 Stunden · in kleiner Gruppe · Mai&nbsp;bis&nbsp;Oktober</p>
-        </div>
-        <div class="preis">
-          <p class="preis-name">Bergtour nur für dich</p>
-          <p class="preis-betrag">350 € <small>für 1 oder 2 Personen</small></p>
-          <p class="preis-info">zu zweit also nur 175&nbsp;€ pro Person · ca.&nbsp;5&nbsp;bis&nbsp;6&nbsp;Stunden · Termin nach Vereinbarung</p>
-        </div>
-      </div>
-      <p class="preise-hinweis">Bergbahn und Hütte zahlst du selbst. Für Vereine und Gruppen mache ich dir gern ein eigenes Angebot.</p>
 
       <p class="einleitung">Vom Wald im Tal bis hinauf zum Gipfel: Such dir die Station aus, die dich anspricht.</p>
 
@@ -240,6 +221,28 @@
           <p class="info-tipp">Klick auf ein Angebot oder eine Station am Weg, dann geht die kleine Wanderin los. 🚶‍♀️</p>
         </div>
       </div>
+
+      <div class="preise" id="preise">
+        <h3 class="preise-titel">Was es kostet</h3>
+        <ul class="preis-liste">
+          <li>
+            <p class="preis-name">Kurze Wanderungen</p>
+            <p class="preis-betrag">35&nbsp;€ pro Person</p>
+            <p class="preis-info">Kräuterwanderung, achtsames Wandern und Frauenwandern · etwa 2½&nbsp;bis&nbsp;3&nbsp;Stunden</p>
+          </li>
+          <li>
+            <p class="preis-name">Bergtouren</p>
+            <p class="preis-betrag">75&nbsp;€ pro Person</p>
+            <p class="preis-info">ca. 5 bis 6 Stunden · in kleiner Gruppe · Mai&nbsp;bis&nbsp;Oktober</p>
+          </li>
+          <li>
+            <p class="preis-name">Bergtour nur für dich</p>
+            <p class="preis-betrag">350&nbsp;€ für 1 oder 2 Personen</p>
+            <p class="preis-info">zu zweit also nur 175&nbsp;€ pro Person · ca.&nbsp;5&nbsp;bis&nbsp;6&nbsp;Stunden · Termin nach Vereinbarung</p>
+          </li>
+        </ul>
+        <p class="preise-hinweis">Bergbahn und Hütte zahlst du selbst. Für Vereine und Gruppen mache ich dir gern ein eigenes Angebot.</p>
+      </div>
     </div>
   </section>
 
@@ -268,7 +271,7 @@
         <h2 id="gutschein-titel">Eine Auszeit in der Natur verschenken</h2>
         <p>Schenk deinen Liebsten etwas, das man nicht einpacken kann: ein paar Stunden draußen, in denen der Alltag Pause hat. Besonders schön zu Weihnachten, zum Muttertag, zum Geburtstag oder einfach so.</p>
         <ul>
-          <li><strong>35&nbsp;€</strong> kurze Wanderung, <strong>75&nbsp;€</strong> Bergtour, <strong>350&nbsp;€</strong> Bergtour nur für dich (zu zweit also nur 175&nbsp;€ pro Person)</li>
+          <li>Gutscheine gibt es für jede Wanderung, ab 35&nbsp;€. <a href="#preise">Alle Preise</a></li>
           <li>Für zwei Personen bei Wanderung oder Bergtour einfach den doppelten Betrag.</li>
           <li>Einlösbar für <strong>alle meine Wanderungen</strong>, ohne Ablaufdatum.</li>
         </ul>
