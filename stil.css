@@ -153,6 +153,16 @@ p { margin: 0 0 1em; }
 .termine-karte { max-width: 44rem; margin: 0 auto; background: #FFFFFF; border-radius: var(--rund); padding: 2rem 2rem 1.6rem; text-align: center; box-shadow: 0 16px 40px -32px rgba(31, 63, 39, 0.6); }
 .tage-text { font-family: var(--ueberschrift); font-size: 1.35rem; color: var(--gruen-dunkel); margin: 0 0 0.8rem; }
 
+/* Einzelne Termine */
+.termin-liste { max-width: 44rem; margin: 0 auto 2rem; display: grid; gap: 1.5rem; }
+.termin { background: #FFFFFF; border-radius: var(--rund); padding: 2rem 2rem 1.8rem; box-shadow: 0 16px 40px -32px rgba(31, 63, 39, 0.6); border-top: 5px solid var(--salbei); }
+.termin-datum { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; font-weight: 700; color: var(--braun); margin: 0 0 0.5rem; }
+.termin-art { font-size: 0.85rem; font-weight: 700; color: var(--gruen-dunkel); background: var(--salbei-hell); border-radius: 999px; padding: 0.15rem 0.75rem; }
+.termin h3 { font-size: clamp(1.6rem, 3.4vw, 2.05rem); margin: 0 0 0.15em; }
+.termin-unter { font-family: var(--ueberschrift); font-style: italic; font-size: 1.15rem; color: var(--text-sanft); margin: 0 0 1.1rem; }
+.termin-mit { background: var(--salbei-hell); border-radius: 16px; padding: 0.85rem 1.1rem; }
+.termin-fakten { list-style: none; padding: 0; margin: 0 0 1.4rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; color: var(--text-sanft); font-size: 1.02rem; }
+
 /* Gutscheine */
 .sand { background: var(--sand); }
 .gutschein { display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
