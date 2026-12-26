@@ -17,6 +17,33 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') schliessen(); });
   });
 
+  // Termine: Jede Karte im Bereich „Termine“ trägt ihre Daten selbst
+  // (data-termine="JJJJ-MM-TT ..." und data-art = welche Station).
+  // Vergangene Karten werden ausgeblendet, die Stationen holen sich ihre nächsten Termine von hier.
+  var TAGE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  var TAGE_LANG = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  var MONATE = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  var heute = new Date(); heute.setHours(0, 0, 0, 0);
+  var alleTermine = [];
+  document.querySelectorAll('.termin[data-termine]').forEach(function (karte) {
+    var kommend = 0;
+    var ueberschrift = karte.querySelector('h3');
+    var titel = ueberschrift ? ueberschrift.textContent.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu, '').trim() : '';
+    karte.getAttribute('data-termine').split(/\s+/).forEach(function (tag) {
+      var t = tag.split('-');
+      if (t.length !== 3) return;
+      var d = new Date(+t[0], +t[1] - 1, +t[2]);
+      if (d < heute) return;
+      kommend++;
+      alleTermine.push({ datum: d, art: karte.getAttribute('data-art'), id: karte.id, titel: titel,
+        kurz: TAGE[d.getDay()] + ' ' + d.getDate() + '. ' + MONATE[d.getMonth()],
+        lang: TAGE_LANG[d.getDay()] + ', ' + d.getDate() + '. ' + MONATE[d.getMonth()] });
+    });
+    if (kommend === 0) karte.hidden = true;
+  });
+  alleTermine.sort(function (x, y) { return x.datum - y.datum; });
+  function termineFuer(art) { return alleTermine.filter(function (x) { return x.art === art; }).slice(0, 4); }
+
   // Der Weg mit den 5 Stationen
   var weg = document.getElementById('weg-linie');
   if (!weg) return;
@@ -104,6 +131,19 @@
       var t = document.createElement('p'); t.textContent = a.text;
       info.appendChild(o); info.appendChild(n); info.appendChild(t);
       if (a.fakten) { var f = document.createElement('p'); f.className = 'info-fakten'; f.textContent = a.fakten; info.appendChild(f); }
+      var naechste = termineFuer(g.getAttribute('data-art'));
+      if (naechste.length) {
+        var tz = document.createElement('p'); tz.className = 'info-termine';
+        var tk = document.createElement('strong'); tk.textContent = '📅 Nächste Termine: ';
+        tz.appendChild(tk);
+        naechste.forEach(function (x, i) {
+          if (i) tz.appendChild(document.createTextNode(' · '));
+          var ln = document.createElement('a'); ln.href = '#' + x.id; ln.textContent = x.kurz;
+          ln.setAttribute('aria-label', x.lang + ': ' + x.titel); ln.title = x.titel;
+          tz.appendChild(ln);
+        });
+        info.appendChild(tz);
+      }
       var l = document.createElement('a'); l.className = 'info-link'; l.href = '#kontakt'; l.textContent = 'Fragen? Schreib mir gern →';
       info.appendChild(l);
       var z = document.createElement('button'); z.type = 'button'; z.className = 'info-zurueck'; z.textContent = '← Alle Angebote';

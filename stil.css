@@ -128,6 +128,9 @@ p { margin: 0 0 1em; }
 .info-ober { font-family: var(--ueberschrift); font-style: italic; font-size: 1.15rem; color: var(--braun); margin: 0 0 0.2rem; }
 .info-name { font-family: var(--ueberschrift); font-size: 1.6rem; color: var(--gruen-dunkel); line-height: 1.2; margin: 0 0 0.5rem; }
 .info-fakten { font-size: 0.98rem; color: var(--text-sanft); }
+.info-termine { font-size: 1rem; background: var(--salbei-hell); border-radius: 14px; padding: 0.6rem 0.9rem; }
+.info-termine strong { color: var(--gruen-dunkel); }
+.info-termine a { color: var(--gruen); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
 .info-link { color: var(--gruen); font-weight: 700; text-decoration: underline; text-underline-offset: 3px; display: inline-block; padding: 0.3rem 0; }
 .bald { display: inline-block; font-family: "Nunito", sans-serif; font-size: 0.8rem; font-weight: 700; background: var(--salbei-hell); color: var(--gruen-dunkel); border-radius: 999px; padding: 0.05rem 0.6rem; margin-left: 0.4rem; vertical-align: middle; }
 /* Liste aller Angebote im Feld neben dem Weg */
@@ -158,10 +161,11 @@ p { margin: 0 0 1em; }
 .termin { background: #FFFFFF; border-radius: var(--rund); padding: 2rem 2rem 1.8rem; box-shadow: 0 16px 40px -32px rgba(31, 63, 39, 0.6); border-top: 5px solid var(--salbei); }
 .termin-datum { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.8rem; font-weight: 700; color: var(--braun); margin: 0 0 0.5rem; }
 .termin-art { font-size: 0.85rem; font-weight: 700; color: var(--gruen-dunkel); background: var(--salbei-hell); border-radius: 999px; padding: 0.15rem 0.75rem; }
-.termin h3 { font-size: clamp(1.6rem, 3.4vw, 2.05rem); margin: 0 0 0.15em; }
-.termin-unter { font-family: var(--ueberschrift); font-style: italic; font-size: 1.15rem; color: var(--text-sanft); margin: 0 0 1.1rem; }
+.termin h3 { font-size: clamp(1.6rem, 3.4vw, 2.05rem); margin: 0 0 0.9rem; }
+.termin-unter { font-family: var(--ueberschrift); font-style: italic; font-size: 1.15rem; color: var(--text-sanft); margin: -0.75rem 0 1.1rem; }
 .termin-mit { background: var(--salbei-hell); border-radius: 16px; padding: 0.85rem 1.1rem; }
 .termin-fakten { list-style: none; padding: 0; margin: 0 0 1.4rem; display: flex; flex-wrap: wrap; gap: 0.35rem 1.4rem; color: var(--text-sanft); font-size: 1.02rem; }
+.termin-knoepfe { display: flex; flex-wrap: wrap; gap: 0.8rem; }
 
 /* Gutscheine */
 .sand { background: var(--sand); }
